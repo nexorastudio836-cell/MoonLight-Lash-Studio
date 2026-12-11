@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="bs" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoonLight Lash Studio (@mlashes_bg) — Nadogradnja trepavica &amp; UV/LED sistem</title>
+
+  <!-- Google Fonts: Cormorant Garamond za eleganciju i Plus Jakarta Sans za jasnu čitljivost -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FCF8F5',
+            cream: '#F6ECE5',
+            blush: '#ECD6CE',
+            roseDust: '#D8B0A4',
+            plumVelvet: '#241722',
+            espresso: '#3C2936',
+            mutedMauve: '#6E5563',
+            champagne: '#C69A63',
+            champagneSoft: '#E7C89E',
+            pureSilk: '#FFFDFB'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 14px 38px -12px rgba(36, 23, 34, 0.08)',
+            luxury: '0 22px 58px -14px rgba(36, 23, 34, 0.15)',
+            moon: '0 0 36px rgba(198, 154, 99, 0.22)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FCF8F5;
+      color: #241722;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .feminine-canvas {
+      background-image:
+        radial-gradient(circle at 10% 12%, rgba(216, 176, 164, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 90% 16%, rgba(198, 154, 99, 0.16) 0%, transparent 44%),
+        radial-gradient(circle at 52% 88%, rgba(236, 214, 206, 0.30) 0%, transparent 50%);
+    }
+
+    .glass-header {
+      background: rgba(252, 248, 245, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .animate-gentle-float {
+      animation: gentleFloat 6s ease-in-out infinite;
+    }
+
+    .modal-backdrop {
+      background: rgba(36, 23, 34, 0.58);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+  </style>
+</head>
+<body class="feminine-canvas selection:bg-blush selection:text-plumVelvet">
+
+  <!-- Toast obavještenje (bez alert()) -->
+  <div
+    id="toast-box"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 max-w-sm translate-y-24 opacity-0 pointer-events-none transition-all duration-300 rounded-2xl bg-plumVelvet text-pureSilk px-5 py-3.5 shadow-luxury border border-champagne/40 flex items-center gap-3"
+  >
+    <span class="w-2.5 h-2.5 rounded-full bg-champagneSoft shrink-0"></span>
+    <p id="toast-text" class="text-xs sm:text-sm font-medium leading-snug"></p>
+  </div>
+
+  <!-- 1. BANER ZA KOLAČIĆE (COOKIE CONSENT) -->
+  <div
+    id="cookie-banner"
+    role="region"
+    aria-label="Obavještenje o kolačićima"
+    class="fixed bottom-4 left-4 right-4 z-40 max-w-5xl mx-auto rounded-3xl bg-pureSilk/95 border border-champagne/45 shadow-luxury p-5 sm:p-6 transition-all duration-300"
+  >
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+      <div class="space-y-1.5 max-w-2xl">
+        <div class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-champagne font-semibold">
+          <span>&#9789;</span>
+          <span>Postavke kolačića i privatnosti</span>
+        </div>
+        <h2 class="font-serif text-2xl text-plumVelvet font-semibold">
+          Poštujemo vašu privatnost na stranici MoonLight Lash Studio
+        </h2>
+        <p class="text-xs sm:text-sm text-mutedMauve leading-relaxed">
+          Koristimo nužne kolačiće za ispravan rad stranice i čuvanje vaših postavki, te po želji analitičke i marketinške kolačiće za unapređenje korisničkog iskustva. Svoj izbor možete promijeniti u bilo kojem trenutku.
+        </p>
+        <p id="cookie-status-note" class="text-xs font-medium text-espresso"></p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+        <button
+          id="cookie-settings-btn"
+          type="button"
+          class="rounded-full px-5 py-3 text-xs sm:text-sm font-semibold bg-cream hover:bg-blush/80 text-plumVelvet border border-champagne/45 transition-colors"
+        >
+          Podešavanja
+        </button>
+        <button
+          id="cookie-essential-btn"
+          type="button"
+          class="rounded-full px-5 py-3 text-xs sm:text-sm font-semibold bg-ivory hover:bg-cream text-espresso border border-blush transition-colors"
+        >
+          Samo nužni
+        </button>
+        <button
+          id="cookie-accept-btn"
+          type="button"
+          class="rounded-full px-6 py-3 text-xs sm:text-sm font-semibold bg-plumVelvet hover:bg-espresso text-pureSilk shadow-soft transition-colors"
+        >
+          Prihvati kolačiće
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ZA PODEŠAVANJE KOLAČIĆA -->
+  <div
+    id="cookie-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cookie-modal-title"
+    class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4"
+  >
+    <div class="w-full max-w-xl rounded-3xl bg-pureSilk border border-champagne/45 shadow-luxury p-6 sm:p-8 space-y-6">
+      <div class="flex items-start justify-between gap-4 border-b border-blush/80 pb-4">
+        <div>
+          <span class="text-xs uppercase tracking-[0.2em] text-champagne font-semibold">Upravljanje kolačićima</span>
+          <h3 id="cookie-modal-title" class="font-serif text-2xl sm:text-3xl text-plumVelvet mt-1">
+            Podešavanja kolačića
+          </h3>
+        </div>
+        <button
+          id="close-cookie-modal"
+          type="button"
+          aria-label="Zatvori podešavanja kolačića"
+          class="w-10 h-10 rounded-full bg-cream hover:bg-blush text-plumVelvet flex items-center justify-center text-lg transition-colors"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Nužni kolačići -->
+        <div class="rounded-2xl bg-ivory border border-blush p-4 flex items-start justify-between gap-4">
+          <div>
+            <p class="font-semibold text-sm text-plumVelvet">Nužni kolačići (obavezni)</p>
+            <p class="text-xs text-mutedMauve mt-1 leading-relaxed">
+              Neophodni za osnovnu funkcionalnost stranice, navigaciju i pamćenje vašeg izbora kolačića. Ne mogu se isključiti.
+            </p>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cream text-espresso border border-champagne/40 shrink-0">
+            Uvijek aktivni
+          </span>
+        </div>
+
+        <!-- Analitički kolačići -->
+        <label class="rounded-2xl bg-ivory border border-blush p-4 flex items-start justify-between gap-4 cursor-pointer">
+          <div>
+            <p class="font-semibold text-sm text-plumVelvet">Analitički kolačići</p>
+            <p class="text-xs text-mutedMauve mt-1 leading-relaxed">
+              Pomažu nam razumjeti koje sekcije, tehnike trepavica i sadržaji posjetioci najčešće gledaju kako bismo poboljšali stranicu.
+            </p>
+          </div>
+          <input
+            id="toggle-analytics"
+            type="checkbox"
+            class="mt-1 w-5 h-5 accent-plumVelvet rounded cursor-pointer shrink-0"
+          />
+        </label>
+
+        <!-- Marketinški kolačići -->
+        <label class="rounded-2xl bg-ivory border border-blush p-4 flex items-start justify-between gap-4 cursor-pointer">
+          <div>
+            <p class="font-semibold text-sm text-plumVelvet">Marketinški kolačići</p>
+            <p class="text-xs text-mutedMauve mt-1 leading-relaxed">
+              Koriste se za prilagođavanje promocija, stilova i preporuka u skladu sa interesovanjima za njegu i nadogradnju trepavica.
+            </p>
+          </div>
+          <input
+            id="toggle-marketing"
+            type="checkbox"
+            class="mt-1 w-5 h-5 accent-plumVelvet rounded cursor-pointer shrink-0"
+          />
+        </label>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-2 border-t border-blush/80">
+        <button
+          id="modal-essential-btn"
+          type="button"
+          class="rounded-full px-5 py-3 text-xs sm:text-sm font-semibold bg-cream hover:bg-blush text-plumVelvet border border-blush transition-colors"
+        >
+          Samo nužni
+        </button>
+        <button
+          id="modal-save-btn"
+          type="button"
+          class="rounded-full px-6 py-3 text-xs sm:text-sm font-semibold bg-plumVelvet hover:bg-espresso text-pureSilk shadow-soft transition-colors"
+        >
+          Sačuvaj podešavanja
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGACIJA -->
+  <header class="sticky top-0 z-30 glass-header border-b border-blush/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="#vrh" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-full bg-cream border border-champagne/50 flex items-center justify-center shadow-soft group-hover:shadow-moon transition-all">
+            <svg class="w-5 h-5 text-plumVelvet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M18 4v2M17 5h2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <span class="block font-serif text-xl sm:text-2xl font-semibold text-plumVelvet leading-none">
+              MoonLight Lash Studio
+            </span>
+            <span class="block text-[11px] uppercase tracking-[0.2em] text-mutedMauve mt-1">
+              @mlashes_bg &bull; Tošin bunar, Beograd
+            </span>
+          </div>
+        </a>
+
+        <nav class="hidden xl:flex items-center gap-6 text-sm font-medium text-espresso" aria-label="Glavna navigacija">
+          <a href="#pregled-profila" class="hover:text-champagne transition-colors py-2">Pregled profila</a>
+          <a href="#usluge" class="hover:text-champagne transition-colors py-2">Usluge i tehnike</a>
+          <a href="#galerija" class="hover:text-champagne transition-colors py-2">Galerija radova</a>
+          <a href="#recenzije" class="hover:text-champagne transition-colors py-2">Recenzije</a>
+          <a href="#kontakt" class="hover:text-champagne transition-colors py-2">Kontakt</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5">
+          <a
+            href="tel:0628186765"
+            class="hidden sm:inline-flex items-center gap-2 rounded-full bg-cream hover:bg-blush/80 text-plumVelvet border border-champagne/45 px-4 py-2.5 text-xs sm:text-sm font-semibold transition-colors"
+          >
+            <span>062/818-67-65</span>
+          </a>
+          <a
+            href="#kontakt"
+            class="hidden md:inline-flex items-center gap-2 rounded-full bg-plumVelvet hover:bg-espresso text-pureSilk px-5 py-2.5 text-xs sm:text-sm font-semibold shadow-soft transition-colors"
+          >
+            <span>Zakaži / Poruka</span>
+          </a>
+          <button
+            id="mobile-nav-btn"
+            type="button"
+            aria-label="Otvori ili zatvori meni"
+            aria-expanded="false"
+            class="xl:hidden p-2.5 rounded-full bg-cream text-plumVelvet border border-blush hover:border-champagne transition-colors"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobilni meni -->
+    <div id="mobile-nav" class="xl:hidden hidden bg-ivory/95 border-t border-blush/80 px-4 py-4 space-y-2 text-sm font-medium text-espresso">
+      <a href="#pregled-profila" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-cream">Pregled profila</a>
+      <a href="#usluge" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-cream">Usluge i tehnike</a>
+      <a href="#galerija" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-cream">Galerija radova</a>
+      <a href="#recenzije" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-cream">Recenzije</a>
+      <a href="#kontakt" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-cream">Kontakt i zakazivanje</a>
+    </div>
+  </header>
+
+  <main id="vrh">
+    <!-- HERO SEKCIJA -->
+    <section class="pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-18 lg:pb-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-4 py-2 rounded-full bg-cream border border-champagne/45 text-xs sm:text-sm font-medium text-espresso shadow-soft">
+              <span class="text-champagne">&#9789;</span>
+              <span>MoonLight Lash Studio</span>
+              <span class="text-roseDust">&bull;</span>
+              <span class="font-semibold text-plumVelvet">@mlashes_bg</span>
+              <span class="text-roseDust">&bull;</span>
+              <span>Tošin bunar, Beograd 11070</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-6xl xl:text-[4.15rem] font-normal leading-[1.07] text-plumVelvet">
+              Ženstvena njega i nadogradnja trepavica sa
+              <span class="italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-plumVelvet via-espresso to-champagne">
+                UV/LED sistemom
+              </span>
+            </h1>
+
+            <p class="text-sm sm:text-base lg:text-lg text-mutedMauve max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              Stranica posvećena profilu <strong>MoonLight Lash Studio (@mlashes_bg)</strong> na lokaciji <strong>Tošin bunar, Beograd, Srbija, 11070</strong> — uz pregled svih tehnika nadogradnje, UV/LED sistema, galeriju radova, informacije o recenzijama i direktan kontakt na <strong>062/818-67-65</strong>.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+              <a
+                href="tel:0628186765"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-plumVelvet hover:bg-espresso text-pureSilk px-7 py-4 text-sm font-semibold shadow-luxury transition-all"
+              >
+                <span>Pozovi: 062/818-67-65</span>
+              </a>
+              <a
+                href="#kontakt"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-cream hover:bg-blush/75 text-plumVelvet border border-champagne/50 px-7 py-4 text-sm font-semibold transition-all"
+              >
+                <span>Pošalji poruku / Zakaži</span>
+              </a>
+              <a
+                href="https://www.instagram.com/mlashes_bg/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-pureSilk hover:bg-cream text-espresso border border-blush px-6 py-4 text-sm font-semibold transition-all"
+              >
+                <span>Instagram @mlashes_bg</span>
+                <span aria-hidden="true">&nearr;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Desna hero kartica -->
+          <div class="lg:col-span-5">
+            <div class="relative mx-auto max-w-md lg:max-w-none animate-gentle-float rounded-[2rem] bg-gradient-to-b from-plumVelvet via-[#311F2D] to-[#1B1119] text-pureSilk p-7 sm:p-9 shadow-luxury border border-champagne/40 overflow-hidden">
+              <div class="absolute -top-16 -right-16 w-52 h-52 rounded-full bg-champagne/15 blur-2xl pointer-events-none"></div>
+              <div class="absolute -bottom-16 -left-16 w-52 h-52 rounded-full bg-roseDust/15 blur-2xl pointer-events-none"></div>
+
+              <div class="relative flex items-center justify-between pb-5 border-b border-pureSilk/15">
+                <span class="text-xs uppercase tracking-[0.2em] text-champagneSoft font-semibold">
+                  Profil &amp; Estetika
+                </span>
+                <span class="text-xs text-blush">UV/LED &bull; Sve tehnike</span>
+              </div>
+
+              <div class="relative py-7 flex flex-col items-center text-center">
+                <!-- Prilagođena SVG ilustracija polumeseca i trepavica -->
+                <div class="w-36 h-36 rounded-full bg-pureSilk/5 border border-champagne/45 flex items-center justify-center shadow-moon mb-5">
+                  <svg class="w-20 h-20 text-champagneSoft" viewBox="0 0 96 96" fill="none">
+                    <path
+                      d="M64 18C46.8792 18 33 31.8792 33 49C33 66.1208 46.8792 80 64 80C53.2304 80 44.5 66.1208 44.5 49C44.5 31.8792 53.2304 18 64 18Z"
+                      fill="currentColor"
+                      fill-opacity="0.22"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                    />
+                    <path
+                      d="M17 53C28 41 45 38 64 45"
+                      stroke="#FFFDFB"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M24 47L19 38M33 42L30 32M43 40L43 30M53 41L56 32"
+                      stroke="#E7C89E"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                    />
+                    <circle cx="73" cy="27" r="2.1" fill="#FFFDFB" />
+                    <circle cx="79" cy="41" r="1.4" fill="#E7C89E" />
+                  </svg>
+                </div>
+
+                <h2 class="font-serif text-3xl text-pureSilk">MoonLight Lash Studio</h2>
+                <p class="text-xs uppercase tracking-[0.22em] text-champagneSoft mt-1">@mlashes_bg</p>
+                <p class="mt-3 text-xs sm:text-sm text-blush/90 max-w-xs leading-relaxed">
+                  Nadogradnja trepavica, sve tehnike i UV/LED sistem — Tošin bunar, Beograd, Srbija, 11070.
+                </p>
+              </div>
+
+              <div class="relative pt-4 border-t border-pureSilk/15 grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-2xl bg-pureSilk/5 p-2.5">
+                  <p class="font-serif text-xl font-semibold text-pureSilk">67</p>
+                  <p class="text-[11px] text-blush/85">objava</p>
+                </div>
+                <div class="rounded-2xl bg-pureSilk/5 p-2.5">
+                  <p class="font-serif text-xl font-semibold text-champagneSoft">546</p>
+                  <p class="text-[11px] text-blush/85">pratilaca</p>
+                </div>
+                <div class="rounded-2xl bg-pureSilk/5 p-2.5">
+                  <p class="font-serif text-xl font-semibold text-pureSilk">354</p>
+                  <p class="text-[11px] text-blush/85">praćenja</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PREGLED ONOGA ŠTO JE PRONAĐENO NA PROFILU I U JAVNOJ PRETRAZI -->
+    <section id="pregled-profila" class="py-16 sm:py-22 bg-cream/75 border-y border-blush/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10 sm:mb-12">
+          <span class="text-xs uppercase tracking-[0.24em] text-champagne font-semibold">
+            Pregled profila i javne pretrage
+          </span>
+          <h2 class="mt-2 font-serif text-3xl sm:text-5xl font-normal text-plumVelvet">
+            Šta piše na snimku ekrana i šta je pronađeno na webu
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-mutedMauve leading-relaxed">
+            Transparentno razdvajamo podatke vidljive direktno na priloženom snimku ekrana Instagram profila od onoga što je dostupno u javnoj web pretrazi.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+          <!-- Podaci sa snimka ekrana -->
+          <div class="lg:col-span-7 rounded-3xl bg-pureSilk border border-blush p-6 sm:p-8 shadow-soft space-y-5">
+            <div class="flex items-center justify-between gap-3 border-b border-blush/70 pb-4">
+              <h3 class="font-serif text-2xl sm:text-3xl text-plumVelvet">Podaci sa snimka ekrana profila</h3>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cream text-espresso border border-champagne/40">
+                Sa slike
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div class="rounded-2xl bg-ivory p-4 border border-blush/70">
+                <p class="text-xs uppercase tracking-wider text-mutedMauve font-semibold">Naziv i handle</p>
+                <p class="mt-1 font-semibold text-plumVelvet">MoonLight Lash Studio</p>
+                <p class="text-espresso font-medium">@mlashes_bg</p>
+              </div>
+
+              <div class="rounded-2xl bg-ivory p-4 border border-blush/70">
+                <p class="text-xs uppercase tracking-wider text-mutedMauve font-semibold">Statistika profila</p>
+                <p class="mt-1 font-semibold text-plumVelvet">67 objava &bull; 546 pratilaca &bull; 354 praćenja</p>
+                <p class="text-xs text-mutedMauve mt-0.5">Kategorija: Beauty, cosmetic &amp; personal care</p>
+              </div>
+
+              <div class="rounded-2xl bg-ivory p-4 border border-blush/70">
+                <p class="text-xs uppercase tracking-wider text-mutedMauve font-semibold">Opis i ključne riječi na profilu</p>
+                <p class="mt-1 font-medium text-plumVelvet">
+                  „nadogradnja trepavica“, „sve tehnike“, „uv/led sistem“
+                </p>
+                <p class="text-xs text-mutedMauve mt-1">
+                  Naglašeno uz simbole mjeseca i zvjezdica na profilu.
+                </p>
+              </div>
+
+              <div class="rounded-2xl bg-ivory p-4 border border-blush/70">
+                <p class="text-xs uppercase tracking-wider text-mutedMauve font-semibold">Lokacija i telefon</p>
+                <p class="mt-1 font-semibold text-plumVelvet">Tosin bunar, Belgrade, Serbia, 11070</p>
+                <p class="text-espresso font-medium mt-0.5">Označeno: „Tosin bunar“ &bull; Tel: 062/818-67-65</p>
+              </div>
+            </div>
+
+            <!-- Istaknute priče (Highlights) sa slike -->
+            <div class="rounded-2xl bg-cream/70 border border-champagne/35 p-4 sm:p-5">
+              <p class="text-xs uppercase tracking-[0.18em] text-espresso font-semibold mb-3">
+                Tri istaknute priče (Highlights) vidljive na dnu snimka ekrana
+              </p>
+              <div class="grid grid-cols-3 gap-3 text-center text-xs">
+                <div class="rounded-2xl bg-pureSilk p-3 border border-blush">
+                  <div class="w-10 h-10 mx-auto rounded-full bg-blush/60 flex items-center justify-center font-serif text-base text-plumVelvet mb-1.5">
+                    1
+                  </div>
+                  <p class="font-semibold text-plumVelvet">Highlights</p>
+                  <p class="text-[11px] text-mutedMauve mt-0.5">Prva istaknuta priča</p>
+                </div>
+                <div class="rounded-2xl bg-pureSilk p-3 border border-blush">
+                  <div class="w-10 h-10 mx-auto rounded-full bg-cream border border-champagne/50 flex items-center justify-center font-serif text-base text-plumVelvet mb-1.5">
+                    2
+                  </div>
+                  <p class="font-semibold text-plumVelvet">Highlights</p>
+                  <p class="text-[11px] text-mutedMauve mt-0.5">Druga istaknuta priča</p>
+                </div>
+                <div class="rounded-2xl bg-pureSilk p-3 border border-blush">
+                  <div class="w-10 h-10 mx-auto rounded-full bg-blush/50 flex items-center justify-center font-serif text-base text-plumVelvet mb-1.5">
+                    3
+                  </div>
+                  <p class="font-semibold text-plumVelvet">lashes</p>
+                  <p class="text-[11px] text-mutedMauve mt-0.5">Treća istaknuta priča</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rezultat javne web pretrage i napomena o recenzijama -->
+          <div class="lg:col-span-5 rounded-3xl bg-plumVelvet text-pureSilk border border-champagne/40 p-6 sm:p-8 shadow-luxury flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2 border-b border-pureSilk/15 pb-4">
+                <h3 class="font-serif text-2xl sm:text-3xl text-pureSilk">Javna web pretraga</h3>
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-champagne/20 text-champagneSoft border border-champagne/40">
+                  Napomena
+                </span>
+              </div>
+
+              <div class="rounded-2xl bg-pureSilk/8 border border-champagne/25 p-4 text-xs sm:text-sm text-blush/95 leading-relaxed">
+                <strong class="text-champagneSoft font-semibold block mb-1">
+                  Nema pronađenih potvrđenih javnih recenzija kupaca ni zvaničnog web sajta na webu:
+                </strong>
+                U javnoj web pretrazi za <em>„MoonLight Lash Studio“</em>, <em>„@mlashes_bg“</em> i lokaciju <em>„Tosin bunar“</em> nisu pronađeni javno indeksirani rezultati sa potvrđenim recenzijama kupaca niti zaseban zvanični web sajt pod tim imenom.
+              </div>
+
+              <p class="text-xs sm:text-sm text-blush/85 leading-relaxed">
+                Zato su u sekciji recenzija na ovoj stranici jasno označeni ogledni primjeri formatiranih utisaka/iskustava kao prikaz kako recenzije mogu izgledati dok studio ili korisnik ne unese stvarne recenzije klijenata.
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-pureSilk/15 flex items-center justify-between gap-3">
+              <span class="text-xs text-blush/80">Pogledajte sekciju recenzija</span>
+              <a
+                href="#recenzije"
+                class="rounded-full bg-champagne hover:bg-champagneSoft text-plumVelvet font-semibold px-4 py-2 text-xs transition-colors"
+              >
+                Idi na recenzije &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SEKCIJA USLUGA KOJE PROFIL NUDI (SA FILTERIMA) -->
+    <section id="usluge" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal-block">
+          <div>
+            <span class="text-xs uppercase tracking-[0.24em] text-champagne font-semibold">Usluge i tehnike</span>
+            <h2 class="mt-2 font-serif text-3xl sm:text-5xl font-normal text-plumVelvet">
+              Ponuda usluga za nježan i postojan pogled
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-mutedMauve max-w-xl leading-relaxed">
+            Filtrirajte usluge prema kategoriji: nadogradnja trepavica i sve tehnike, UV/LED sistem, prilagođavanje oblika oka te savjetovanje i njega prirodnih trepavica.
+          </p>
+        </div>
+
+        <!-- Dugmad za filtriranje usluga -->
+        <div id="service-filter-bar" class="flex flex-wrap gap-2.5 mb-10" role="tablist" aria-label="Filter usluga">
+          <button
+            type="button"
+            data-service-filter="all"
+            class="service-filter-btn rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold bg-plumVelvet text-pureSilk border border-plumVelvet shadow-soft transition-all"
+          >
+            Sve usluge
+          </button>
+          <button
+            type="button"
+            data-service-filter="nadogradnja"
+            class="service-filter-btn rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium bg-cream text-espresso hover:bg-blush/75 border border-blush transition-all"
+          >
+            Nadogradnja i sve tehnike
+          </button>
+          <button
+            type="button"
+            data-service-filter="uv-led"
+            class="service-filter-btn rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium bg-cream text-espresso hover:bg-blush/75 border border-blush transition-all"
+          >
+            UV/LED sistem
+          </button>
+          <button
+            type="button"
+            data-service-filter="prilagodjavanje"
+            class="service-filter-btn rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium bg-cream text-espresso hover:bg-blush/75 border border-blush transition-all"
+          >
+            Prilagođavanje oblika oka
+          </button>
+          <button
+            type="button"
+            data-service-filter="savjetovanje"
+            class="service-filter-btn rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium bg-cream text-espresso hover:bg-blush/75 border border-blush transition-all"
+          >
+            Savjetovanje i njega
+          </button>
+        </div>
+
+        <!-- Mreža kartica usluga -->
+        <div id="services-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+          <!-- Usluga 1 -->
+          <article
+            data-service-cat="nadogradnja"
+            class="service-item rounded-3xl bg-pureSilk border border-blush p-7 shadow-soft hover:shadow-luxury transition-all flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-cream text-espresso border border-blush">
+                  Nadogradnja i sve tehnike
+                </span>
+                <span class="text-xs text-mutedMauve">1:1 &bull; Hybrid &bull; Volume</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl text-plumVelvet mb-2.5">
+                Nadogradnja trepavica — sve tehnike
+              </h3>
+              <p class="text-sm text-mutedMauve leading-relaxed">
+                Izrada klasične 1:1 nadogradnje, balansirane hybrid i volumen tehnike, kao i raskošnijih stilova (mega volumen, wispy ili wet efekat), uz pažljivu izolaciju svake prirodne trepavice.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-blush/70 flex items-center justify-between">
+              <span class="text-xs uppercase tracking-wider text-champagne font-semibold">@mlashes_bg</span>
+              <button
+                type="button"
+                data-pick-service="Nadogradnja trepavica (sve tehnike)"
+                class="pick-service-btn text-sm font-semibold text-plumVelvet hover:text-champagne transition-colors"
+              >
+                Odaberi za upit &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- Usluga 2 -->
+          <article
+            data-service-cat="uv-led"
+            class="service-item rounded-3xl bg-pureSilk border border-champagne/50 p-7 shadow-soft hover:shadow-luxury transition-all flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-plumVelvet text-champagneSoft">
+                  UV/LED sistem
+                </span>
+                <span class="text-xs text-mutedMauve">Brzo vezivanje</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl text-plumVelvet mb-2.5">
+                Tretman sa UV/LED sistemom
+              </h3>
+              <p class="text-sm text-mutedMauve leading-relaxed">
+                Nadogradnja uz kontrolisano UV/LED svjetlo i specijalizovani gel-lepak koji se učvršćuje u kratkom vremenu, doprinoseći postojanosti spoja i većoj udobnosti tokom nošenja.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-blush/70 flex items-center justify-between">
+              <span class="text-xs uppercase tracking-wider text-champagne font-semibold">Savremeni sistem</span>
+              <button
+                type="button"
+                data-pick-service="Tretman sa UV/LED sistemom"
+                class="pick-service-btn text-sm font-semibold text-plumVelvet hover:text-champagne transition-colors"
+              >
+                Odaberi za upit &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- Usluga 3 -->
+          <article
+            data-service-cat="prilagodjavanje"
+            class="service-item rounded-3xl bg-pureSilk border border-blush p-7 shadow-soft hover:shadow-luxury transition-all flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-cream text-espresso border border-blush">
+                  Prilagođavanje oblika oka
+                </span>
+                <span class="text-xs text-mutedMauve">Individualni maping</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl text-plumVelvet mb-2.5">
+                Prilagođavanje obliku oka i kapka
+              </h3>
+              <p class="text-sm text-mutedMauve leading-relaxed">
+                Odabir zakrivljenja, dužina i rasporeda pramenova prema obliku oka, visini kapka i prirodnoj liniji rasta kako bi se pogled vizuelno otvorio i uravnotežio.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-blush/70 flex items-center justify-between">
+              <span class="text-xs uppercase tracking-wider text-champagne font-semibold">Personalizacija</span>
+              <button
+                type="button"
+                data-pick-service="Prilagođavanje oblika oka i maping"
+                class="pick-service-btn text-sm font-semibold text-plumVelvet hover:text-champagne transition-colors"
+              >
+                Odaberi za upit &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- Usluga 4 -->
+          <article
+            data-service-cat="savjetovanje"
+            class="service-item rounded-3xl bg-pureSilk border border-blush p-7 shadow-soft hover:shadow-luxury transition-all flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-cream text-espresso border border-blush">
+                  Savjetovanje i njega
+                </span>
+                <span class="text-xs text-mutedMauve">Kućna rutina</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl text-plumVelvet mb-2.5">
+                Savjetovanje i njega prirodnih trepavica
+              </h3>
+              <p class="text-sm text-mutedMauve leading-relaxed">
+                Preporuke za izbor stila u skladu sa čvrstinom prirodnih trepavica, uputstva za svakodnevno čišćenje, raščešljavanje i očuvanje zdravlja prirodnih dlačica.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-blush/70 flex items-center justify-between">
+              <span class="text-xs uppercase tracking-wider text-champagne font-semibold">Zdrava osnova</span>
+              <button
+                type="button"
+                data-pick-service="Savjetovanje i njega prirodnih trepavica"
+                class="pick-service-btn text-sm font-semibold text-plumVelvet hover:text-champagne transition-colors"
+              >
+                Odaberi za upit &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- Usluga 5 -->
+          <article
+            data-service-cat="nadogradnja"
+            class="service-item rounded-3xl bg-pureSilk border border-blush p-7 shadow-soft hover:shadow-luxury transition-all flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-cream text-espresso border border-blush">
+                  Nadogradnja i sve tehnike
+                </span>
+                <span class="text-xs text-mutedMauve">Održavanje</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl text-plumVelvet mb-2.5">
+                Korekcija i dopuna trepavica
+              </h3>
+              <p class="text-sm text-mutedMauve leading-relaxed">
+                Uredno uklanjanje izraslih ekstenzija, čišćenje linije kapaka i precizna dopuna novih trepavica radi očuvanja punoće i svježine pogleda.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-blush/70 flex items-center justify-between">
+              <span class="text-xs uppercase tracking-wider text-champagne font-semibold">Redovna dopuna</span>
+              <button
+                type="button"
+                data-pick-service="Korekcija i dopuna trepavica"
+                class="pick-service-btn text-sm font-semibold text-plumVelvet hover:text-champagne transition-colors"
+              >
+                Odaberi za upit &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- Usluga 6 -->
+          <article
+            data-service-cat="savjetovanje"
+            class="service-item rounded-3xl bg-pureSilk border border-blush p-7 shadow-soft hover:shadow-luxury transition-all flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-cream text-espresso border border-blush">
+                  Savjetovanje i njega
+                </span>
+                <span class="text-xs text-mutedMauve">Nježan postupak</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl text-plumVelvet mb-2.5">
+                Bezbedno skidanje ekstenzija
+              </h3>
+              <p class="text-sm text-mutedMauve leading-relaxed">
+                Pažljivo uklanjanje nadogradnje bez čupanja i opterećenja prirodnih trepavica, uz preporuku za dalju njegu ili prelazak na novi stil.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-blush/70 flex items-center justify-between">
+              <span class="text-xs uppercase tracking-wider text-champagne font-semibold">Zaštita vlasi</span>
+              <button
+                type="button"
+                data-pick-service="Bezbedno skidanje ekstenzija"
+                class="pick-service-btn text-sm font-semibold text-plumVelvet hover:text-champagne transition-colors"
+              >
+                Odaberi za upit &rarr;
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. GALERIJA RADOVA SA KATEGORIJAMA I LIGHTBOX PREGLEDOM -->
+    <section id="galerija" class="py-16 sm:py-24 bg-cream/65 border-y border-blush/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="text-xs uppercase tracking-[0.24em] text-champagne font-semibold">Galerija radova</span>
+            <h2 class="mt-2 font-serif text-3xl sm:text-5xl font-normal text-plumVelvet">
+              Stilovi i estetski prikazi trepavica
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-mutedMauve max-w-xl leading-relaxed">
+            Kliknite na bilo koju karticu u galeriji za uvećani lightbox pregled sa detaljima o stilu, zakrivljenju, osjećaju na oku i preporuci.
+          </p>
+        </div>
+
+        <!-- Kategorije galerije -->
+        <div id="gallery-filter-bar" class="flex flex-wrap gap-2.5 mb-10" role="tablist" aria-label="Kategorije galerije radova">
+          <button
+            type="button"
+            data-gallery-cat="all"
+            class="gallery-filter-btn rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold bg-plumVelvet text-pureSilk border border-plumVelvet shadow-soft transition-all"
+          >
+            Sve
+          </button>
+          <button
+            type="button"
+            data-gallery-cat="klasika"
+            class="gallery-filter-btn rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium bg-pureSilk text-espresso hover:bg-blush/70 border border-blush transition-all"
+          >
+            Klasika i prirodno
+          </button>
+          <button
+            type="button"
+            data-gallery-cat="volumen"
+            class="gallery-filter-btn rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium bg-pureSilk text-espresso hover:bg-blush/70 border border-blush transition-all"
+          >
+            Volumen
+          </button>
+          <button
+            type="button"
+            data-gallery-cat="uv-led"
+            class="gallery-filter-btn rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium bg-pureSilk text-espresso hover:bg-blush/70 border border-blush transition-all"
+          >
+            UV/LED stilovi
+          </button>
+        </div>
+
+        <!-- Mreža radova (popunjava se i/ili renderuje čisto sa SVG ilustracijama) -->
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+          <!-- Rad 1 -->
+          <button
+            type="button"
+            data-gallery-index="0"
+            data-gallery-cat="klasika"
+            class="gallery-card group text-left rounded-3xl bg-pureSilk border border-blush overflow-hidden shadow-soft hover:shadow-luxury transition-all focus:outline-none focus:ring-2 focus:ring-champagne"
+          >
+            <div class="h-52 bg-gradient-to-br from-cream via-blush/55 to-ivory flex items-center justify-center p-6 relative overflow-hidden">
+              <svg class="w-44 h-32 text-plumVelvet group-hover:scale-105 transition-transform duration-300" viewBox="0 0 220 140" fill="none">
+                <ellipse cx="110" cy="76" rx="74" ry="34" fill="#FFFDFB" stroke="#D8B0A4" stroke-width="1.5" />
+                <path d="M44 76C74 52 146 52 176 76" stroke="#241722" stroke-width="3" stroke-linecap="round" />
+                <path d="M56 68L48 54M72 61L67 45M90 57L88 41M110 56L110 40M130 57L132 41M148 61L153 45M164 68L172 54" stroke="#241722" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="110" cy="76" r="14" fill="#E7C89E" fill-opacity="0.35" stroke="#C69A63" stroke-width="1.4" />
+                <circle cx="110" cy="76" r="6" fill="#241722" />
+              </svg>
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-pureSilk/90 text-espresso border border-blush">
+                Klasika i prirodno
+              </span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-2xl text-plumVelvet group-hover:text-champagne transition-colors">
+                Soft Classic 1:1 — Jutarnja svježina
+              </h3>
+              <p class="mt-1.5 text-xs sm:text-sm text-mutedMauve leading-relaxed">
+                Uredan, lagan izgled pojedinačnih ekstenzija za prirodan i nenametljiv okvir oka.
+              </p>
+              <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-espresso">
+                <span>Otvori prikaz</span>
+                <span>&rarr;</span>
+              </span>
+            </div>
+          </button>
+
+          <!-- Rad 2 -->
+          <button
+            type="button"
+            data-gallery-index="1"
+            data-gallery-cat="klasika"
+            class="gallery-card group text-left rounded-3xl bg-pureSilk border border-blush overflow-hidden shadow-soft hover:shadow-luxury transition-all focus:outline-none focus:ring-2 focus:ring-champagne"
+          >
+            <div class="h-52 bg-gradient-to-br from-ivory via-cream to-blush/50 flex items-center justify-center p-6 relative overflow-hidden">
+              <svg class="w-44 h-32 text-plumVelvet group-hover:scale-105 transition-transform duration-300" viewBox="0 0 220 140" fill="none">
+                <path d="M40 82C76 54 148 48 182 64" stroke="#241722" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M52 74L45 62M68 67L63 54M86 61L83 47M105 57L104 42M125 54L126 38M145 53L149 37M165 56L173 41M178 61L189 48" stroke="#241722" stroke-width="1.9" stroke-linecap="round" />
+                <path d="M168 32L173 22L178 32L188 37L178 42L173 52L168 42L158 37L168 32Z" fill="#C69A63" fill-opacity="0.45" stroke="#C69A63" stroke-width="1.2" />
+              </svg>
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-pureSilk/90 text-espresso border border-blush">
+                Klasika i prirodno
+              </span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-2xl text-plumVelvet group-hover:text-champagne transition-colors">
+                Natural Wispy Lift — Nježni pramenovi
+              </h3>
+              <p class="mt-1.5 text-xs sm:text-sm text-mutedMauve leading-relaxed">
+                Suptilno izduženi vrhovi koji prate liniju kapka i daju ženstven, otvoreniji izraz.
+              </p>
+              <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-espresso">
+                <span>Otvori prikaz</span>
+                <span>&rarr;</span>
+              </span>
+            </div>
+          </button>
+
+          <!-- Rad 3 -->
+          <button
+            type="button"
+            data-gallery-index="2"
+            data-gallery-cat="volumen"
+            class="gallery-card group text-left rounded-3xl bg-pureSilk border border-blush overflow-hidden shadow-soft hover:shadow-luxury transition-all focus:outline-none focus:ring-2 focus:ring-champagne"
+          >
+            <div class="h-52 bg-gradient-to-br from-blush/45 via-cream to-ivory flex items-center justify-center p-6 relative overflow-hidden">
+              <svg class="w-44 h-32 text-plumVelvet group-hover:scale-105 transition-transform duration-300" viewBox="0 0 220 140" fill="none">
+                <path d="M38 80C74 48 148 48 182 80" stroke="#241722" stroke-width="4" stroke-linecap="round" />
+                <path d="M56 71L45 55M56 71L53 52M56 71L61 55" stroke="#241722" stroke-width="1.7" stroke-linecap="round" />
+                <path d="M84 60L75 42M84 60L84 40M84 60L93 43" stroke="#241722" stroke-width="1.7" stroke-linecap="round" />
+                <path d="M110 56L102 37M110 56L110 35M110 56L118 37" stroke="#241722" stroke-width="1.7" stroke-linecap="round" />
+                <path d="M136 60L127 43M136 60L136 40M136 60L145 42" stroke="#241722" stroke-width="1.7" stroke-linecap="round" />
+                <path d="M164 71L159 55M164 71L167 52M164 71L175 55" stroke="#241722" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-pureSilk/90 text-espresso border border-blush">
+                Volumen
+              </span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-2xl text-plumVelvet group-hover:text-champagne transition-colors">
+                Velvet Volume — Mekane lepeze
+              </h3>
+              <p class="mt-1.5 text-xs sm:text-sm text-mutedMauve leading-relaxed">
+                Ručno oblikovane lagane lepeze za baršunastu punoću i skladan volumen bez težine.
+              </p>
+              <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-espresso">
+                <span>Otvori prikaz</span>
+                <span>&rarr;</span>
+              </span>
+            </div>
+          </button>
+
+          <!-- Rad 4 -->
+          <button
+            type="button"
+            data-gallery-index="3"
+            data-gallery-cat="volumen"
+            class="gallery-card group text-left rounded-3xl bg-pureSilk border border-blush overflow-hidden shadow-soft hover:shadow-luxury transition-all focus:outline-none focus:ring-2 focus:ring-champagne"
+          >
+            <div class="h-52 bg-gradient-to-br from-plumVelvet via-[#362231] to-espresso flex items-center justify-center p-6 relative overflow-hidden">
+              <svg class="w-44 h-32 text-champagneSoft group-hover:scale-105 transition-transform duration-300" viewBox="0 0 220 140" fill="none">
+                <path d="M36 82C74 44 148 44 184 82" stroke="#FFFDFB" stroke-width="4.5" stroke-linecap="round" />
+                <path d="M62 67L51 46M62 67L58 44M62 67L65 45M62 67L72 48" stroke="#E7C89E" stroke-width="1.7" stroke-linecap="round" />
+                <path d="M96 56L87 34M96 56L93 32M96 56L99 32M96 56L105 35" stroke="#E7C89E" stroke-width="1.7" stroke-linecap="round" />
+                <path d="M124 56L115 35M124 56L121 32M124 56L127 32M124 56L133 34" stroke="#E7C89E" stroke-width="1.7" stroke-linecap="round" />
+                <path d="M158 67L148 48M158 67L155 45M158 67L162 44M158 67L169 46" stroke="#E7C89E" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-plumVelvet/85 text-champagneSoft border border-champagne/40">
+                Volumen
+              </span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-2xl text-plumVelvet group-hover:text-champagne transition-colors">
+                Evening Moon Volume — Večernji sjaj
+              </h3>
+              <p class="mt-1.5 text-xs sm:text-sm text-mutedMauve leading-relaxed">
+                Izraženija gustina i dubina pogleda za svečane prilike i večernju eleganciju.
+              </p>
+              <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-espresso">
+                <span>Otvori prikaz</span>
+                <span>&rarr;</span>
+              </span>
+            </div>
+          </button>
+
+          <!-- Rad 5 -->
+          <button
+            type="button"
+            data-gallery-index="4"
+            data-gallery-cat="uv-led"
+            class="gallery-card group text-left rounded-3xl bg-pureSilk border border-blush overflow-hidden shadow-soft hover:shadow-luxury transition-all focus:outline-none focus:ring-2 focus:ring-champagne"
+          >
+            <div class="h-52 bg-gradient-to-br from-cream via-ivory to-champagne/25 flex items-center justify-center p-6 relative overflow-hidden">
+              <svg class="w-44 h-32 text-plumVelvet group-hover:scale-105 transition-transform duration-300" viewBox="0 0 220 140" fill="none">
+                <path d="M165 24C152 24 142 34 142 47C142 60 152 70 165 70C157 70 151 60 151 47C151 34 157 24 165 24Z" fill="#C69A63" fill-opacity="0.3" stroke="#C69A63" stroke-width="1.6" />
+                <path d="M40 82C76 52 146 50 180 72" stroke="#241722" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M58 72L52 57M82 62L78 45M106 57L104 39M130 56L130 38M154 60L158 43M172 67L179 52" stroke="#241722" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-plumVelvet text-champagneSoft">
+                UV/LED stilovi
+              </span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-2xl text-plumVelvet group-hover:text-champagne transition-colors">
+                UV/LED Wet Look — Definisani pramenovi
+              </h3>
+              <p class="mt-1.5 text-xs sm:text-sm text-mutedMauve leading-relaxed">
+                Moderan, uredno razdvojen efekat uz brzo UV/LED vezivanje i čistu liniju kapka.
+              </p>
+              <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-espresso">
+                <span>Otvori prikaz</span>
+                <span>&rarr;</span>
+              </span>
+            </div>
+          </button>
+
+          <!-- Rad 6 -->
+          <button
+            type="button"
+            data-gallery-index="5"
+            data-gallery-cat="uv-led"
+            class="gallery-card group text-left rounded-3xl bg-pureSilk border border-blush overflow-hidden shadow-soft hover:shadow-luxury transition-all focus:outline-none focus:ring-2 focus:ring-champagne"
+          >
+            <div class="h-52 bg-gradient-to-br from-blush/40 via-pureSilk to-cream flex items-center justify-center p-6 relative overflow-hidden">
+              <svg class="w-44 h-32 text-plumVelvet group-hover:scale-105 transition-transform duration-300" viewBox="0 0 220 140" fill="none">
+                <circle cx="110" cy="70" r="42" stroke="#C69A63" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 4" />
+                <path d="M46 78C76 54 144 54 174 78" stroke="#241722" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M62 69L56 54M84 61L81 45M110 58L110 41M136 61L139 45M158 69L164 54" stroke="#241722" stroke-width="1.9" stroke-linecap="round" />
+                <circle cx="164" cy="36" r="3" fill="#C69A63" />
+                <circle cx="56" cy="38" r="2.2" fill="#D8B0A4" />
+              </svg>
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-plumVelvet text-champagneSoft">
+                UV/LED stilovi
+              </span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-2xl text-plumVelvet group-hover:text-champagne transition-colors">
+                UV/LED Hybrid Glow — Ujednačena postojanost
+              </h3>
+              <p class="mt-1.5 text-xs sm:text-sm text-mutedMauve leading-relaxed">
+                Spoj prirodne teksture i mekog volumena sa UV/LED sistemom prilagođenim svakodnevnom tempu.
+              </p>
+              <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-espresso">
+                <span>Otvori prikaz</span>
+                <span>&rarr;</span>
+              </span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIGHTBOX MODAL ZA PREGLED RADA IZ GALERIJE -->
+    <div
+      id="lightbox-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightbox-title"
+      class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4"
+    >
+      <div class="w-full max-w-2xl rounded-3xl bg-pureSilk border border-champagne/45 shadow-luxury overflow-hidden">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-blush bg-ivory">
+          <span id="lightbox-category" class="text-xs uppercase tracking-[0.2em] text-champagne font-semibold">
+            Kategorija
+          </span>
+          <button
+            id="close-lightbox-btn"
+            type="button"
+            aria-label="Zatvori pregled rada"
+            class="w-9 h-9 rounded-full bg-cream hover:bg-blush text-plumVelvet flex items-center justify-center text-lg transition-colors"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div id="lightbox-visual" class="h-56 sm:h-64 bg-gradient-to-br from-cream via-blush/45 to-ivory flex items-center justify-center p-6">
+          <!-- Dinamički SVG se ubacuje ovdje -->
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-4">
+          <h3 id="lightbox-title" class="font-serif text-3xl text-plumVelvet">Naslov rada</h3>
+          <p id="lightbox-desc" class="text-sm text-mutedMauve leading-relaxed">Opis rada</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs sm:text-sm">
+            <div class="rounded-2xl bg-ivory p-3.5 border border-blush">
+              <span class="text-mutedMauve block text-xs">Preporučeni stil / sistem</span>
+              <strong id="lightbox-style" class="text-plumVelvet font-semibold">Stil</strong>
+            </div>
+            <div class="rounded-2xl bg-ivory p-3.5 border border-blush">
+              <span class="text-mutedMauve block text-xs">Osjećaj i održavanje</span>
+              <strong id="lightbox-care" class="text-plumVelvet font-semibold">Njega</strong>
+            </div>
+          </div>
+
+          <div class="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-t border-blush/70">
+            <div class="flex items-center gap-2">
+              <button
+                id="prev-lightbox-btn"
+                type="button"
+                class="rounded-full px-4 py-2.5 text-xs font-semibold bg-cream hover:bg-blush text-plumVelvet border border-blush transition-colors"
+              >
+                &larr; Prethodni
+              </button>
+              <button
+                id="next-lightbox-btn"
+                type="button"
+                class="rounded-full px-4 py-2.5 text-xs font-semibold bg-cream hover:bg-blush text-plumVelvet border border-blush transition-colors"
+              >
+                Sljedeći &rarr;
+              </button>
+            </div>
+
+            <button
+              id="lightbox-book-btn"
+              type="button"
+              class="rounded-full px-6 py-2.5 text-xs sm:text-sm font-semibold bg-plumVelvet hover:bg-espresso text-pureSilk shadow-soft transition-colors"
+            >
+              Zatraži upit za ovaj stil
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. SEKCIJA RECENZIJA KUPACA -->
+    <section id="recenzije" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-8">
+          <span class="text-xs uppercase tracking-[0.24em] text-champagne font-semibold">Recenzije kupaca</span>
+          <h2 class="mt-2 font-serif text-3xl sm:text-5xl font-normal text-plumVelvet">
+            Utisci i napomena o javnoj dostupnosti
+          </h2>
+        </div>
+
+        <!-- Jasna napomena da u javnoj web pretrazi nisu pronađene potvrđene javne recenzije -->
+        <div class="rounded-3xl bg-cream border border-champagne/45 p-5 sm:p-6 mb-10 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-soft">
+          <div class="space-y-1 max-w-3xl">
+            <p class="text-xs uppercase tracking-[0.18em] text-espresso font-bold">
+              Važna napomena o dostupnosti recenzija na webu
+            </p>
+            <p class="text-xs sm:text-sm text-mutedMauve leading-relaxed">
+              U javnoj web pretrazi za profil <strong>MoonLight Lash Studio (@mlashes_bg)</strong> nisu pronađene potvrđene javne recenzije kupaca na webu. Prikazane kartice ispod su <strong>ogledni primjeri formatiranih utisaka/iskustava</strong> radi prikaza izgleda sekcije, a ispod možete dodati i novi utisak ili iskustvo.
+            </p>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-pureSilk text-plumVelvet border border-blush shrink-0 self-start md:self-center">
+            Ogledni prikaz utisaka
+          </span>
+        </div>
+
+        <!-- Filteri recenzija -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <div id="review-filter-bar" class="flex flex-wrap gap-2.5" role="tablist" aria-label="Filter recenzija">
+            <button
+              type="button"
+              data-review-filter="all"
+              class="review-filter-btn rounded-full px-5 py-2 text-xs sm:text-sm font-semibold bg-plumVelvet text-pureSilk border border-plumVelvet transition-all"
+            >
+              Sve
+            </button>
+            <button
+              type="button"
+              data-review-filter="Klasika i prirodno"
+              class="review-filter-btn rounded-full px-5 py-2 text-xs sm:text-sm font-medium bg-cream text-espresso hover:bg-blush/70 border border-blush transition-all"
+            >
+              Klasika i prirodno
+            </button>
+            <button
+              type="button"
+              data-review-filter="Volumen"
+              class="review-filter-btn rounded-full px-5 py-2 text-xs sm:text-sm font-medium bg-cream text-espresso hover:bg-blush/70 border border-blush transition-all"
+            >
+              Volumen
+            </button>
+            <button
+              type="button"
+              data-review-filter="UV/LED sistem"
+              class="review-filter-btn rounded-full px-5 py-2 text-xs sm:text-sm font-medium bg-cream text-espresso hover:bg-blush/70 border border-blush transition-all"
+            >
+              UV/LED sistem
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Lista kartica recenzija -->
+          <div id="reviews-list" class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Popunjava JavaScript (ogledni primjeri + korisnički dodati utisci) -->
+          </div>
+
+          <!-- Forma za dodavanje novog utiska / recenzije -->
+          <div class="lg:col-span-5 rounded-3xl bg-pureSilk border border-blush p-6 sm:p-8 shadow-soft">
+            <span class="text-xs uppercase tracking-[0.2em] text-champagne font-semibold">Dodaj utisak</span>
+            <h3 class="font-serif text-2xl sm:text-3xl text-plumVelvet mt-1 mb-2">
+              Unesite primjer ili iskustvo
+            </h3>
+            <p class="text-xs sm:text-sm text-mutedMauve mb-5 leading-relaxed">
+              Možete isprobati dodavanje novog formatiranog utiska koji će se odmah prikazati na stranici i označiti kao dodat u pregledu.
+            </p>
+
+            <form id="add-review-form" class="space-y-4">
+              <div>
+                <label for="reviewer-name" class="block text-xs font-semibold uppercase tracking-wider text-espresso mb-1.5">
+                  Ime ili inicijali
+                </label>
+                <input
+                  id="reviewer-name"
+                  type="text"
+                  required
+                  placeholder="Npr. A. K. ili Milica"
+                  class="w-full rounded-2xl bg-ivory border border-blush focus:border-champagne focus:outline-none px-4 py-3 text-sm text-plumVelvet"
+                />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label for="reviewer-topic" class="block text-xs font-semibold uppercase tracking-wider text-espresso mb-1.5">
+                    Kategorija / tehnika
+                  </label>
+                  <select
+                    id="reviewer-topic"
+                    class="w-full rounded-2xl bg-ivory border border-blush focus:border-champagne focus:outline-none px-4 py-3 text-sm text-plumVelvet font-medium"
+                  >
+                    <option value="Klasika i prirodno">Klasika i prirodno</option>
+                    <option value="Volumen">Volumen</option>
+                    <option value="UV/LED sistem">UV/LED sistem</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="reviewer-rating" class="block text-xs font-semibold uppercase tracking-wider text-espresso mb-1.5">
+                    Ocjena (1–5)
+                  </label>
+                  <select
+                    id="reviewer-rating"
+                    class="w-full rounded-2xl bg-ivory border border-blush focus:border-champagne focus:outline-none px-4 py-3 text-sm text-plumVelvet font-medium"
+                  >
+                    <option value="5">5 / 5</option>
+                    <option value="4">4 / 5</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="reviewer-comment" class="block text-xs font-semibold uppercase tracking-wider text-espresso mb-1.5">
+                  Tekst utiska
+                </label>
+                <textarea
+                  id="reviewer-comment"
+                  rows="3"
+                  required
+                  placeholder="Napišite utisak o stilu, udobnosti ili njezi..."
+                  class="w-full rounded-2xl bg-ivory border border-blush focus:border-champagne focus:outline-none p-4 text-sm text-plumVelvet resize-none"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full rounded-full bg-plumVelvet hover:bg-espresso text-pureSilk font-semibold py-3.5 px-6 text-sm shadow-soft transition-all"
+              >
+                Objavi utisak u pregledu
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KONTAKT, LOKACIJA TOŠIN BUNAR I BRZA PORUKA -->
+    <section id="kontakt" class="py-16 sm:py-24 bg-cream/75 border-t border-blush/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <span class="text-xs uppercase tracking-[0.24em] text-champagne font-semibold">Kontakt i lokacija</span>
+          <h2 class="mt-2 font-serif text-3xl sm:text-5xl font-normal text-plumVelvet">
+            Tošin bunar, Beograd — kontakt i upit za termin
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-mutedMauve leading-relaxed">
+            Za zakazivanje termina i pitanja o nadogradnji trepavica ili UV/LED sistemu možete pozvati <strong>062/818-67-65</strong>, pisati na Instagram <strong>@mlashes_bg</strong> ili pripremiti brzu poruku ispod.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Kontakt kartica -->
+          <div class="lg:col-span-5 rounded-3xl bg-pureSilk border border-blush p-6 sm:p-8 shadow-soft space-y-5">
+            <div>
+              <p class="text-xs uppercase tracking-wider text-mutedMauve font-semibold">Studio i profil</p>
+              <p class="mt-1 font-serif text-2xl sm:text-3xl text-plumVelvet">MoonLight Lash Studio</p>
+              <p class="text-sm font-medium text-champagne">@mlashes_bg</p>
+            </div>
+
+            <div class="pt-4 border-t border-blush/70">
+              <p class="text-xs uppercase tracking-wider text-mutedMauve font-semibold">Adresa / zona</p>
+              <p class="mt-1 text-sm sm:text-base font-semibold text-plumVelvet">
+                Tosin bunar, Belgrade, Serbia, 11070
+              </p>
+              <p class="text-xs text-mutedMauve mt-0.5">Označeno na profilu: Tosin bunar</p>
+            </div>
+
+            <div class="pt-4 border-t border-blush/70">
+              <p class="text-xs uppercase tracking-wider text-mutedMauve font-semibold">Telefon</p>
+              <a
+                href="tel:0628186765"
+                class="mt-1 inline-block text-xl font-bold text-plumVelvet hover:text-champagne transition-colors"
+              >
+                062/818-67-65
+              </a>
+            </div>
+
+            <div class="pt-4 border-t border-blush/70 flex flex-wrap gap-3">
+              <a
+                href="tel:0628186765"
+                class="flex-1 inline-flex items-center justify-center rounded-full bg-plumVelvet hover:bg-espresso text-pureSilk px-5 py-3 text-xs sm:text-sm font-semibold transition-colors"
+              >
+                Pozovi odmah
+              </a>
+              <a
+                href="https://www.instagram.com/mlashes_bg/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 inline-flex items-center justify-center rounded-full bg-cream hover:bg-blush text-plumVelvet border border-champagne/45 px-5 py-3 text-xs sm:text-sm font-semibold transition-colors"
+              >
+                Otvori @mlashes_bg
+              </a>
+            </div>
+          </div>
+
+          <!-- Brzi sastavljač poruke za zakazivanje -->
+          <div class="lg:col-span-7 rounded-3xl bg-gradient-to-b from-plumVelvet to-[#2E1E2B] text-pureSilk border border-champagne/40 p-6 sm:p-8 shadow-luxury space-y-5">
+            <div>
+              <span class="text-xs uppercase tracking-[0.2em] text-champagneSoft font-semibold">Brza poruka</span>
+              <h3 class="font-serif text-2xl sm:text-3xl text-pureSilk mt-1">
+                Pripremite poruku za @mlashes_bg
+              </h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="booking-service" class="block text-xs uppercase tracking-wider text-blush/90 font-semibold mb-1.5">
+                  Odabrana usluga / stil
+                </label>
+                <input
+                  id="booking-service"
+                  type="text"
+                  value="Nadogradnja trepavica (sve tehnike) + UV/LED sistem"
+                  class="w-full rounded-2xl bg-pureSilk/10 border border-champagne/30 focus:border-champagneSoft focus:outline-none px-4 py-3 text-sm text-pureSilk"
+                />
+              </div>
+
+              <div>
+                <label for="booking-time" class="block text-xs uppercase tracking-wider text-blush/90 font-semibold mb-1.5">
+                  Željeni dan ili dio dana
+                </label>
+                <input
+                  id="booking-time"
+                  type="text"
+                  value="Po dogovoru — Tošin bunar"
+                  class="w-full rounded-2xl bg-pureSilk/10 border border-champagne/30 focus:border-champagneSoft focus:outline-none px-4 py-3 text-sm text-pureSilk"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="booking-preview" class="block text-xs uppercase tracking-wider text-blush/90 font-semibold mb-1.5">
+                Tekst poruke spreman za slanje
+              </label>
+              <textarea
+                id="booking-preview"
+                rows="4"
+                class="w-full rounded-2xl bg-pureSilk/10 border border-champagne/30 focus:border-champagneSoft focus:outline-none p-4 text-sm text-pureSilk leading-relaxed resize-none"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button
+                id="copy-booking-btn"
+                type="button"
+                class="flex-1 rounded-full bg-champagne hover:bg-champagneSoft text-plumVelvet font-semibold px-6 py-3.5 text-sm shadow-soft transition-colors"
+              >
+                Kopiraj tekst poruke
+              </button>
+              <a
+                id="wa-booking-link"
+                href="https://wa.me/381628186765"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center rounded-full bg-pureSilk/15 hover:bg-pureSilk/25 text-pureSilk border border-pureSilk/30 font-semibold px-6 py-3.5 text-sm transition-colors"
+              >
+                Pošalji na WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER SA DUGMETOM ZA PONOVNO OTVARANJE POSTAVKI KOLAČIĆA -->
+  <footer class="bg-plumVelvet text-pureSilk pt-12 pb-10 border-t border-champagne/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-pureSilk/15">
+        <div>
+          <p class="font-serif text-2xl sm:text-3xl text-pureSilk">MoonLight Lash Studio</p>
+          <p class="text-xs sm:text-sm text-blush/85 mt-1">
+            @mlashes_bg &bull; Tosin bunar, Belgrade, Serbia, 11070 &bull; Tel: 062/818-67-65
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            id="reopen-cookie-btn"
+            type="button"
+            class="rounded-full px-4 py-2 text-xs font-semibold bg-pureSilk/10 hover:bg-pureSilk/20 text-champagneSoft border border-champagne/40 transition-colors"
+          >
+            Postavke kolačića
+          </button>
+          <a
+            href="https://www.instagram.com/mlashes_bg/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-full px-4 py-2 text-xs font-semibold bg-champagne/20 hover:bg-champagne/30 text-pureSilk border border-champagne/40 transition-colors"
+          >
+            Instagram @mlashes_bg
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-blush/75">
+        <p>&copy; <span id="footer-year">2026</span> MoonLight Lash Studio. Sva prava zadržana.</p>
+        <p>Napomena: Recenzije na stranici uključuju ogledne primjere jer na webu nisu pronađene javne recenzije.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT LOGIKA -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Postavi tekuću godinu u footeru
+      const yearEl = document.getElementById('footer-year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      // Toast notifikacija bez alert()
+      let toastTimer = null;
+      function showToast(msg) {
+        const toastBox = document.getElementById('toast-box');
+        const toastText = document.getElementById('toast-text');
+        if (!toastBox || !toastText) return;
+
+        toastText.textContent = msg;
+        toastBox.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+        toastBox.classList.add('translate-y-0', 'opacity-100');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBox.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+          toastBox.classList.remove('translate-y-0', 'opacity-100');
+        }, 3200);
+      }
+
+      // Mobilni meni
+      const mobileNavBtn = document.getElementById('mobile-nav-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+      if (mobileNavBtn && mobileNav) {
+        mobileNavBtn.addEventListener('click', () => {
+          const isOpen = !mobileNav.classList.contains('hidden');
+          mobileNav.classList.toggle('hidden', isOpen);
+          mobileNavBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileNav.classList.add('hidden');
+            mobileNavBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // 1. UPRAVLJANJE KOLAČIĆIMA (localStorage + baner + modal + dugme u footeru)
+      const COOKIE_STORAGE_KEY = 'moonlight_lash_cookie_consent_v1';
+      const cookieBanner = document.getElementById('cookie-banner');
+      const cookieStatusNote = document.getElementById('cookie-status-note');
+      const cookieModal = document.getElementById('cookie-modal');
+      const toggleAnalytics = document.getElementById('toggle-analytics');
+      const toggleMarketing = document.getElementById('toggle-marketing');
+
+      function readSavedConsent() {
+        try {
+          const raw = localStorage.getItem(COOKIE_STORAGE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          return {
+            necessary: true,
+            analytics: Boolean(parsed.analytics),
+            marketing: Boolean(parsed.marketing),
+            savedAt: parsed.savedAt || ''
+          };
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function formatConsentSummary(consent) {
+        if (!consent) return '';
+        const parts = ['Nužni: aktivni'];
+        parts.push(`Analitički: ${consent.analytics ? 'da' : 'ne'}`);
+        parts.push(`Marketinški: ${consent.marketing ? 'da' : 'ne'}`);
+        return `Sačuvani izbor (${parts.join(' • ')})`;
+      }
+
+      function saveConsent(analytics, marketing, toastMessage) {
+        const payload = {
+          necessary: true,
+          analytics: Boolean(analytics),
+          marketing: Boolean(marketing),
+          savedAt: new Date().toISOString()
+        };
+
+        try {
+          localStorage.setItem(COOKIE_STORAGE_KEY, JSON.stringify(payload));
+        } catch (e) {
+          // Ignoriši grešku ako je storage blokiran
+        }
+
+        if (cookieStatusNote) {
+          cookieStatusNote.textContent = formatConsentSummary(payload);
+        }
+        if (cookieBanner) {
+          cookieBanner.classList.add('hidden');
+        }
+        if (cookieModal) {
+          cookieModal.classList.add('hidden');
+        }
+        if (toastMessage) {
+          showToast(toastMessage);
+        }
+      }
+
+      function openCookieModal() {
+        const current = readSavedConsent() || { analytics: false, marketing: false };
+        if (toggleAnalytics) toggleAnalytics.checked = Boolean(current.analytics);
+        if (toggleMarketing) toggleMarketing.checked = Boolean(current.marketing);
+        if (cookieModal) cookieModal.classList.remove('hidden');
+      }
+
+      const existingConsent = readSavedConsent();
+      if (existingConsent) {
+        if (cookieBanner) cookieBanner.classList.add('hidden');
+        if (cookieStatusNote) cookieStatusNote.textContent = formatConsentSummary(existingConsent);
+      }
+
+      const cookieAcceptBtn = document.getElementById('cookie-accept-btn');
+      const cookieEssentialBtn = document.getElementById('cookie-essential-btn');
+      const cookieSettingsBtn = document.getElementById('cookie-settings-btn');
+      const closeCookieModalBtn = document.getElementById('close-cookie-modal');
+      const modalEssentialBtn = document.getElementById('modal-essential-btn');
+      const modalSaveBtn = document.getElementById('modal-save-btn');
+      const reopenCookieBtn = document.getElementById('reopen-cookie-btn');
+
+      if (cookieAcceptBtn) {
+        cookieAcceptBtn.addEventListener('click', () => {
+          saveConsent(true, true, 'Prihvaćeni su svi kolačići i vaš izbor je sačuvan.');
+        });
+      }
+      if (cookieEssentialBtn) {
+        cookieEssentialBtn.addEventListener('click', () => {
+          saveConsent(false, false, 'Sačuvani su samo nužni kolačići.');
+        });
+      }
+      if (cookieSettingsBtn) {
+        cookieSettingsBtn.addEventListener('click', openCookieModal);
+      }
+      if (closeCookieModalBtn && cookieModal) {
+        closeCookieModalBtn.addEventListener('click', () => cookieModal.classList.add('hidden'));
+      }
+      if (modalEssentialBtn) {
+        modalEssentialBtn.addEventListener('click', () => {
+          saveConsent(false, false, 'Sačuvana je opcija samo nužnih kolačića.');
+        });
+      }
+      if (modalSaveBtn) {
+        modalSaveBtn.addEventListener('click', () => {
+          saveConsent(
+            toggleAnalytics ? toggleAnalytics.checked : false,
+            toggleMarketing ? toggleMarketing.checked : false,
+            'Vaša podešavanja kolačića su sačuvana.'
+          );
+        });
+      }
+      if (reopenCookieBtn) {
+        reopenCookieBtn.addEventListener('click', () => {
+          openCookieModal();
+        });
+      }
+
+      // 3. FILTER USLUGA
+      const serviceFilterBtns = document.querySelectorAll('.service-filter-btn');
+      const serviceItems = document.querySelectorAll('.service-item');
+
+      serviceFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-service-filter');
+
+          serviceFilterBtns.forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'service-filter-btn rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold bg-plumVelvet text-pureSilk border border-plumVelvet shadow-soft transition-all'
+              : 'service-filter-btn rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium bg-cream text-espresso hover:bg-blush/75 border border-blush transition-all';
+          });
+
+          serviceItems.forEach((item) => {
+            const itemCat = item.getAttribute('data-service-cat');
+            const show = cat === 'all' || itemCat === cat;
+            item.classList.toggle('hidden', !show);
+          });
+        });
+      });
+
+      // 4. GALERIJA RADOVA + LIGHTBOX PREGLED
+      const galleryDetails = [
+        {
+          title: 'Soft Classic 1:1 — Jutarnja svježina',
+          categoryLabel: 'Klasika i prirodno',
+          desc: 'Pojedinačno vezivanje laganih ekstenzija na prirodne trepavice radi čistog, urednog i prirodnog izgleda bez osjećaja težine.',
+          style: 'Klasična 1:1 tehnika • Prilagođeno zakrivljenje',
+          care: 'Blago čišćenje pjenom i svakodnevno nježno raščešljavanje',
+          svg: '<svg class="w-56 h-40 text-plumVelvet" viewBox="0 0 220 140" fill="none"><ellipse cx="110" cy="76" rx="76" ry="35" fill="#FFFDFB" stroke="#D8B0A4" stroke-width="1.6"/><path d="M42 76C74 50 146 50 178 76" stroke="#241722" stroke-width="3.2" stroke-linecap="round"/><path d="M56 68L48 53M72 61L67 44M90 57L88 40M110 56L110 39M130 57L132 40M148 61L153 44M164 68L172 53" stroke="#241722" stroke-width="1.9" stroke-linecap="round"/><circle cx="110" cy="76" r="14" fill="#E7C89E" fill-opacity="0.35" stroke="#C69A63" stroke-width="1.4"/><circle cx="110" cy="76" r="6" fill="#241722"/></svg>'
+        },
+        {
+          title: 'Natural Wispy Lift — Nježni pramenovi',
+          categoryLabel: 'Klasika i prirodno',
+          desc: 'Suptilna igra dužina sa nježno naglašenim pramenovima koji otvaraju pogled i zadržavaju ženstvenu lakoću.',
+          style: 'Prirodni wispy maping • Nježan lift',
+          care: 'Izbor dužine prema čvrstini prirodnih trepavica i redovna korekcija',
+          svg: '<svg class="w-56 h-40 text-plumVelvet" viewBox="0 0 220 140" fill="none"><path d="M40 82C76 54 148 48 182 64" stroke="#241722" stroke-width="3.4" stroke-linecap="round"/><path d="M52 74L45 62M68 67L63 54M86 61L83 47M105 57L104 42M125 54L126 38M145 53L149 37M165 56L173 41M178 61L189 48" stroke="#241722" stroke-width="2" stroke-linecap="round"/><path d="M168 32L173 22L178 32L188 37L178 42L173 52L168 42L158 37L168 32Z" fill="#C69A63" fill-opacity="0.45" stroke="#C69A63" stroke-width="1.3"/></svg>'
+        },
+        {
+          title: 'Velvet Volume — Mekane lepeze',
+          categoryLabel: 'Volumen',
+          desc: 'Ručno oblikovane, tanke i mekane lepeze koje pružaju ujednačenu punoću i baršunasti okvir oko očiju.',
+          style: 'Volume tehnika • Lagana vlakna',
+          care: 'Bez uljnih preparata na spojevima i nježno tapkanje peškirom',
+          svg: '<svg class="w-56 h-40 text-plumVelvet" viewBox="0 0 220 140" fill="none"><path d="M38 80C74 48 148 48 182 80" stroke="#241722" stroke-width="4" stroke-linecap="round"/><path d="M56 71L45 55M56 71L53 52M56 71L61 55" stroke="#241722" stroke-width="1.8" stroke-linecap="round"/><path d="M84 60L75 42M84 60L84 40M84 60L93 43" stroke="#241722" stroke-width="1.8" stroke-linecap="round"/><path d="M110 56L102 37M110 56L110 35M110 56L118 37" stroke="#241722" stroke-width="1.8" stroke-linecap="round"/><path d="M136 60L127 43M136 60L136 40M136 60L145 42" stroke="#241722" stroke-width="1.8" stroke-linecap="round"/><path d="M164 71L159 55M164 71L167 52M164 71L175 55" stroke="#241722" stroke-width="1.8" stroke-linecap="round"/></svg>'
+        },
+        {
+          title: 'Evening Moon Volume — Večernji sjaj',
+          categoryLabel: 'Volumen',
+          desc: 'Puniji, izraženiji volumen osmišljen za svečane prilike i naglašen pogled uz poštovanje nosivosti prirodnih vlasi.',
+          style: 'Raskošni volumen • Prilagođen obliku oka',
+          care: 'Dolazak čistih očiju bez šminke i redovna dopuna na 2–3 sedmice',
+          svg: '<svg class="w-56 h-40 text-champagneSoft" viewBox="0 0 220 140" fill="none"><rect x="16" y="12" width="188" height="116" rx="22" fill="#241722"/><path d="M40 84C76 46 146 46 180 84" stroke="#FFFDFB" stroke-width="4.2" stroke-linecap="round"/><path d="M62 69L51 48M62 69L58 46M62 69L65 47M62 69L72 50" stroke="#E7C89E" stroke-width="1.8" stroke-linecap="round"/><path d="M96 58L87 36M96 58L93 34M96 58L99 34M96 58L105 37" stroke="#E7C89E" stroke-width="1.8" stroke-linecap="round"/><path d="M124 58L115 37M124 58L121 34M124 58L127 34M124 58L133 36" stroke="#E7C89E" stroke-width="1.8" stroke-linecap="round"/><path d="M158 69L148 50M158 69L155 47M158 69L162 46M158 69L169 48" stroke="#E7C89E" stroke-width="1.8" stroke-linecap="round"/></svg>'
+        },
+        {
+          title: 'UV/LED Wet Look — Definisani pramenovi',
+          categoryLabel: 'UV/LED stilovi',
+          desc: 'Moderan stil sa jasno oblikovanim pramenovima i brzim UV/LED vezivanjem za čist i uredan izgled tokom dana i večeri.',
+          style: 'UV/LED sistem • Wet / definisani efekat',
+          care: 'Brzo očvršćavanje spoja pod kontrolisanim UV/LED svjetlom',
+          svg: '<svg class="w-56 h-40 text-plumVelvet" viewBox="0 0 220 140" fill="none"><path d="M166 22C153 22 143 32 143 45C143 58 153 68 166 68C158 68 152 58 152 45C152 32 158 22 166 22Z" fill="#C69A63" fill-opacity="0.32" stroke="#C69A63" stroke-width="1.7"/><path d="M40 82C76 52 146 50 180 72" stroke="#241722" stroke-width="3.4" stroke-linecap="round"/><path d="M58 72L52 56M82 62L78 44M106 57L104 38M130 56L130 37M154 60L158 42M172 67L179 51" stroke="#241722" stroke-width="2.1" stroke-linecap="round"/></svg>'
+        },
+        {
+          title: 'UV/LED Hybrid Glow — Ujednačena postojanost',
+          categoryLabel: 'UV/LED stilovi',
+          desc: 'Kombinacija prirodnih pojedinačnih ekstenzija i mekih lepeza uz UV/LED sistem za stabilan i skladan rezultat.',
+          style: 'UV/LED sistem • Hybrid balans',
+          care: 'Redovno čišćenje linije trepavica i praćenje rasta prirodnih vlasi',
+          svg: '<svg class="w-56 h-40 text-plumVelvet" viewBox="0 0 220 140" fill="none"><circle cx="110" cy="70" r="44" stroke="#C69A63" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M46 78C76 54 144 54 174 78" stroke="#241722" stroke-width="3.4" stroke-linecap="round"/><path d="M62 69L56 53M84 61L81 44M110 58L110 40M136 61L139 44M158 69L164 53" stroke="#241722" stroke-width="2" stroke-linecap="round"/><circle cx="164" cy="35" r="3.2" fill="#C69A63"/><circle cx="56" cy="37" r="2.4" fill="#D8B0A4"/></svg>'
+        }
+      ];
+
+      const galleryFilterBtns = document.querySelectorAll('.gallery-filter-btn');
+      const galleryCards = document.querySelectorAll('.gallery-card');
+      const lightboxModal = document.getElementById('lightbox-modal');
+      const lightboxCategory = document.getElementById('lightbox-category');
+      const lightboxVisual = document.getElementById('lightbox-visual');
+      const lightboxTitle = document.getElementById('lightbox-title');
+      const lightboxDesc = document.getElementById('lightbox-desc');
+      const lightboxStyle = document.getElementById('lightbox-style');
+      const lightboxCare = document.getElementById('lightbox-care');
+      const closeLightboxBtn = document.getElementById('close-lightbox-btn');
+      const prevLightboxBtn = document.getElementById('prev-lightbox-btn');
+      const nextLightboxBtn = document.getElementById('next-lightbox-btn');
+      const lightboxBookBtn = document.getElementById('lightbox-book-btn');
+
+      let activeLightboxIndex = 0;
+
+      galleryFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-gallery-cat');
+          galleryFilterBtns.forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'gallery-filter-btn rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold bg-plumVelvet text-pureSilk border border-plumVelvet shadow-soft transition-all'
+              : 'gallery-filter-btn rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium bg-pureSilk text-espresso hover:bg-blush/70 border border-blush transition-all';
+          });
+
+          galleryCards.forEach((card) => {
+            const cardCat = card.getAttribute('data-gallery-cat');
+            const show = cat === 'all' || cardCat === cat;
+            card.classList.toggle('hidden', !show);
+          });
+        });
+      });
+
+      function renderLightbox(index) {
+        const total = galleryDetails.length;
+        activeLightboxIndex = ((index % total) + total) % total;
+        const item = galleryDetails[activeLightboxIndex];
+
+        if (lightboxCategory) lightboxCategory.textContent = item.categoryLabel;
+        if (lightboxVisual) lightboxVisual.innerHTML = item.svg;
+        if (lightboxTitle) lightboxTitle.textContent = item.title;
+        if (lightboxDesc) lightboxDesc.textContent = item.desc;
+        if (lightboxStyle) lightboxStyle.textContent = item.style;
+        if (lightboxCare) lightboxCare.textContent = item.care;
+      }
+
+      galleryCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const idx = Number(card.getAttribute('data-gallery-index') || '0');
+          renderLightbox(idx);
+          if (lightboxModal) lightboxModal.classList.remove('hidden');
+        });
+      });
+
+      if (closeLightboxBtn && lightboxModal) {
+        closeLightboxBtn.addEventListener('click', () => lightboxModal.classList.add('hidden'));
+      }
+      if (prevLightboxBtn) {
+        prevLightboxBtn.addEventListener('click', () => renderLightbox(activeLightboxIndex - 1));
+      }
+      if (nextLightboxBtn) {
+        nextLightboxBtn.addEventListener('click', () => renderLightbox(activeLightboxIndex + 1));
+      }
+
+      // 5. RECENZIJE KUPACA (OGLEDNI PRIMJERI + DODAVANJE NOVOG UTISKA + FILTERI)
+      const initialReviews = [
+        {
+          id: 'sample-1',
+          author: 'Ogledni primjer • M. S.',
+          badge: 'Ogledni primjer',
+          category: 'Klasika i prirodno',
+          rating: 5,
+          comment: 'Ogledni prikaz utiska za prirodan stil: uredan izgled bez težine na kapcima i jasan dogovor oko njege prirodnih trepavica.'
+        },
+        {
+          id: 'sample-2',
+          author: 'Ogledni primjer • E. H.',
+          badge: 'Ogledni primjer',
+          category: 'Volumen',
+          rating: 5,
+          comment: 'Ogledni prikaz utiska za volumen: mekane lepeze i prilagođavanje oblika oka tako da pogled ostane otvoren i ženstven.'
+        },
+        {
+          id: 'sample-3',
+          author: 'Ogledni primjer • T. P.',
+          badge: 'Ogledni primjer',
+          category: 'UV/LED sistem',
+          rating: 5,
+          comment: 'Ogledni prikaz utiska za UV/LED sistem: brza polimerizacija spojeva i ugodno iskustvo tokom tretmana.'
+        }
+      ];
+
+      let reviewsData = initialReviews.slice();
+      let currentReviewFilter = 'all';
+
+      const reviewsListEl = document.getElementById('reviews-list');
+      const reviewFilterBtns = document.querySelectorAll('.review-filter-btn');
+      const addReviewForm = document.getElementById('add-review-form');
+
+      function renderReviews() {
+        if (!reviewsListEl) return;
+
+        const filtered = reviewsData.filter((item) => {
+          return currentReviewFilter === 'all' || item.category === currentReviewFilter;
+        });
+
+        if (filtered.length === 0) {
+          reviewsListEl.innerHTML =
+            '<div class="col-span-full rounded-3xl bg-pureSilk border border-blush p-6 text-sm text-mutedMauve">Trenutno nema unesenih utisaka u ovoj kategoriji. Možete dodati novi utisak u formi desno.</div>';
+          return;
+        }
+
+        reviewsListEl.innerHTML = filtered
+          .map((rev) => {
+            const safeAuthor = rev.author.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const safeComment = rev.comment.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const safeCat = rev.category.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const safeBadge = rev.badge.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+            return `
+              <article class="rounded-3xl bg-pureSilk border border-blush p-6 shadow-soft flex flex-col justify-between space-y-4">
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-cream text-espresso border border-blush">
+                      ${safeBadge}
+                    </span>
+                    <span class="text-xs font-semibold text-champagne">Ocjena: ${rev.rating}/5</span>
+                  </div>
+                  <p class="text-xs uppercase tracking-wider text-mutedMauve font-semibold">${safeCat}</p>
+                  <p class="text-sm text-espresso leading-relaxed">&ldquo;${safeComment}&rdquo;</p>
+                </div>
+                <div class="pt-3 border-t border-blush/70">
+                  <p class="text-xs font-semibold text-plumVelvet">${safeAuthor}</p>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      reviewFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentReviewFilter = btn.getAttribute('data-review-filter') || 'all';
+          reviewFilterBtns.forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'review-filter-btn rounded-full px-5 py-2 text-xs sm:text-sm font-semibold bg-plumVelvet text-pureSilk border border-plumVelvet transition-all'
+              : 'review-filter-btn rounded-full px-5 py-2 text-xs sm:text-sm font-medium bg-cream text-espresso hover:bg-blush/70 border border-blush transition-all';
+          });
+          renderReviews();
+        });
+      });
+
+      if (addReviewForm) {
+        addReviewForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameInput = document.getElementById('reviewer-name');
+          const topicInput = document.getElementById('reviewer-topic');
+          const ratingInput = document.getElementById('reviewer-rating');
+          const commentInput = document.getElementById('reviewer-comment');
+
+          const nameVal = nameInput ? nameInput.value.trim() : '';
+          const commentVal = commentInput ? commentInput.value.trim() : '';
+          if (!nameVal || !commentVal) return;
+
+          const newItem = {
+            id: `user-${Date.now()}`,
+            author: `Dodano na stranici • ${nameVal}`,
+            badge: 'Korisnički unos',
+            category: topicInput ? topicInput.value : 'Klasika i prirodno',
+            rating: ratingInput ? Number(ratingInput.value) : 5,
+            comment: commentVal
+          };
+
+          reviewsData = [newItem].concat(reviewsData);
+          currentReviewFilter = 'all';
+          reviewFilterBtns.forEach((b) => {
+            const isAll = b.getAttribute('data-review-filter') === 'all';
+            b.className = isAll
+              ? 'review-filter-btn rounded-full px-5 py-2 text-xs sm:text-sm font-semibold bg-plumVelvet text-pureSilk border border-plumVelvet transition-all'
+              : 'review-filter-btn rounded-full px-5 py-2 text-xs sm:text-sm font-medium bg-cream text-espresso hover:bg-blush/70 border border-blush transition-all';
+          });
+
+          renderReviews();
+          addReviewForm.reset();
+          showToast('Utisak je dodat u pregled recenzija na stranici.');
+        });
+      }
+
+      renderReviews();
+
+      // 6. BRZA PORUKA ZA ZAKAZIVANJE + POVEZIVANJE SA USLUGAMA I GALERIJOM
+      const bookingServiceInput = document.getElementById('booking-service');
+      const bookingTimeInput = document.getElementById('booking-time');
+      const bookingPreviewTextarea = document.getElementById('booking-preview');
+      const waBookingLink = document.getElementById('wa-booking-link');
+      const copyBookingBtn = document.getElementById('copy-booking-btn');
+
+      function syncBookingMessage() {
+        const svc = bookingServiceInput && bookingServiceInput.value.trim()
+          ? bookingServiceInput.value.trim()
+          : 'Nadogradnja trepavica';
+        const tm = bookingTimeInput && bookingTimeInput.value.trim()
+          ? bookingTimeInput.value.trim()
+          : 'Po dogovoru';
+
+        const msg =
+          `Zdravo! Želim upit za MoonLight Lash Studio (@mlashes_bg, Tošin bunar, Beograd 11070).\n` +
+          `Usluga / stil: ${svc}\n` +
+          `Termin / period: ${tm}`;
+
+        if (bookingPreviewTextarea) {
+          bookingPreviewTextarea.value = msg;
+        }
+        if (waBookingLink) {
+          waBookingLink.href = `https://wa.me/381628186765?text=${encodeURIComponent(msg)}`;
+        }
+      }
+
+      document.querySelectorAll('.pick-service-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const picked = btn.getAttribute('data-pick-service') || 'Nadogradnja trepavica';
+          if (bookingServiceInput) bookingServiceInput.value = picked;
+          syncBookingMessage();
+          const contactSec = document.getElementById('kontakt');
+          if (contactSec) contactSec.scrollIntoView({ behavior: 'smooth' });
+          showToast(`Odabrano: ${picked}`);
+        });
+      });
+
+      if (lightboxBookBtn) {
+        lightboxBookBtn.addEventListener('click', () => {
+          const item = galleryDetails[activeLightboxIndex];
+          if (item && bookingServiceInput) {
+            bookingServiceInput.value = `${item.title} (${item.categoryLabel})`;
+          }
+          syncBookingMessage();
+          if (lightboxModal) lightboxModal.classList.add('hidden');
+          const contactSec = document.getElementById('kontakt');
+          if (contactSec) contactSec.scrollIntoView({ behavior: 'smooth' });
+          showToast('Stil iz galerije je prebačen u brzu poruku.');
+        });
+      }
+
+      if (bookingServiceInput) bookingServiceInput.addEventListener('input', syncBookingMessage);
+      if (bookingTimeInput) bookingTimeInput.addEventListener('input', syncBookingMessage);
+
+      if (copyBookingBtn && bookingPreviewTextarea) {
+        copyBookingBtn.addEventListener('click', () => {
+          try {
+            bookingPreviewTextarea.select();
+            bookingPreviewTextarea.setSelectionRange(0, bookingPreviewTextarea.value.length);
+            const ok = document.execCommand('copy');
+            if (ok) {
+              showToast('Tekst poruke je kopiran.');
+            } else {
+              showToast('Označili smo poruku za kopiranje.');
+            }
+          } catch (e) {
+            showToast('Kopirajte tekst direktno iz polja.');
+          }
+        });
+      }
+
+      syncBookingMessage();
+    })();
+  </script>
+</body>
+</html>
